@@ -2,24 +2,30 @@
 
 ### Se instala el paquete NuGet 
   > System.IdentityModel.Tokens.Jwt
+
   > Microsoft.AspNetCore.Identity
+
   > EntityFramework
 
   > Microsoft.AspNet.Identity.EntityFramework
+
   > Microsoft.AspNet.Identity.Core
+
   > Microsoft.AspNet.Identity.OWIN
 
-
 ### En web.config se configurar el token.
-	<configuration>
+``` [xml]
+       <configuration>
 	  <appSettings>
 	    <add key="Issuer" value="http://localhost:51761"/>
 	    <add key="Audience" value="ServerOAuth"/>
 	    <add key="SecretKey" value="asdwda1d8a4sd8w4das8d*w8d*asd@#"/>
 	  </appSettings>
 	</configuration>
-	
+```	
 ### En WebApiConfig.cs se configurar el middleware de autenticación mediante token en Register
+
+``` [c#]
 using Microsoft.IdentityModel.Tokens;
 using System;
 using System.Collections.Generic;
@@ -124,7 +130,7 @@ namespace WebAppServerApiMVC5
         }
     }
 }
- 
+``` 
 ### Se crea el ApplicationDbContext 
 
 using System.Data.Entity;

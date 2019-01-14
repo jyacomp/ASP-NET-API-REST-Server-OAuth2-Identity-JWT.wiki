@@ -132,7 +132,7 @@ namespace WebAppServerApiMVC5
 }
 ``` 
 ### Se crea el ApplicationDbContext 
-
+``` [c#]
 using System.Data.Entity;
 using Microsoft.AspNet.Identity.EntityFramework;
  
@@ -151,9 +151,9 @@ namespace WebAppServerApiMVC5.Models
         public DbSet<ApplicationUser> applicationUser { get; set; }
     }
 }
-
+```
 ### Se crear un api para autenticación y generación del token
-
+``` [c#]
 using Microsoft.IdentityModel.Tokens;
 using System;
 using System.Configuration;
@@ -194,9 +194,9 @@ namespace WebAppServerApiMVC5.Controllers
         }
     }
 }
-	 
+```
 ### Se crear un api para aplicar la autenticación
-
+``` [c#]
 using System.Collections.Generic;
 using System.Web.Http;
  
@@ -251,3 +251,4 @@ namespace WebAppServerApiMVC5.Controllers
         } 
     }
 }
+```

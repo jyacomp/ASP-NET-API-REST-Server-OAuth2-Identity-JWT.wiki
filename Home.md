@@ -6,7 +6,7 @@
   > Microsoft.AspNet.Identity.Core
   > Microsoft.AspNet.Identity.OWIN
 ```
-## web.config
+## Web.config
 ### Se agrega la configuración para el token
 ```xml
 <configuration>

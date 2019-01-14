@@ -1,15 +1,13 @@
-## Crear un app Bacía > Web API
+## Crear un app Vacía > Web API
 
 ## Se instala el paquete NuGet y se actualiza los paquetes
 ```console
   > System.IdentityModel.Tokens.Jwt
-  > Microsoft.AspNetCore.Identity
-  > EntityFramework
-  > Microsoft.AspNet.Identity.EntityFramework
   > Microsoft.AspNet.Identity.Core
   > Microsoft.AspNet.Identity.OWIN
 ```
-## En web.config se configurar el token.
+## web.config
+### Se agrega la configuración para el token
 ```xml
 <configuration>
   <appSettings>
@@ -131,7 +129,7 @@ namespace WebAppServerApiMVC5
 }
 ```
 ## AuthController.cs
-### Se crear un api para autenticación y generación del token
+### Se crear un api para obtener el token de autenticación
 ```csharp
 using Microsoft.IdentityModel.Tokens;
 using System;

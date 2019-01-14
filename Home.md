@@ -14,7 +14,7 @@
   > Microsoft.AspNet.Identity.OWIN
 
 ### En web.config se configurar el token.
-``` [xml]
+```xml
        <configuration>
 	  <appSettings>
 	    <add key="Issuer" value="http://localhost:51761"/>
@@ -25,7 +25,7 @@
 ```	
 ### En WebApiConfig.cs se configurar el middleware de autenticación mediante token en Register
 
-``` [csharp]
+```csharp
 using Microsoft.IdentityModel.Tokens;
 using System;
 using System.Collections.Generic;
@@ -132,7 +132,7 @@ namespace WebAppServerApiMVC5
 }
 ```
 ### Se crea el ApplicationDbContext 
-``` [csharp]
+```csharp
 using System.Data.Entity;
 using Microsoft.AspNet.Identity.EntityFramework;
  
@@ -153,7 +153,7 @@ namespace WebAppServerApiMVC5.Models
 }
 ```
 ### Se crear un api para autenticación y generación del token
-``` [csharp]
+```csharp
 using Microsoft.IdentityModel.Tokens;
 using System;
 using System.Configuration;
@@ -196,7 +196,7 @@ namespace WebAppServerApiMVC5.Controllers
 }
 ```
 ### Se crear un api para aplicar la autenticación
-``` [csharp]
+```csharp
 using System.Collections.Generic;
 using System.Web.Http;
  

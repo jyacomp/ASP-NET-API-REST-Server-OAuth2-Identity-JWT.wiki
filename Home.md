@@ -47,7 +47,7 @@ namespace WebAppServerApiMVC5
             // Web API routes
             config.MapHttpAttributeRoutes();
  
-            config.MessageHandlers.Add(new TokenValidationHandler());
+            config.MessageHandlers.Add(new TokenValidationHandler()); //Add
  
             config.Routes.MapHttpRoute(
                 name: "DefaultApi",
@@ -57,6 +57,7 @@ namespace WebAppServerApiMVC5
         }
     }
 
+    //Add
     internal class TokenValidationHandler : DelegatingHandler
     {
         private static bool TryRetrieveToken(HttpRequestMessage request, out string token)
@@ -126,6 +127,7 @@ namespace WebAppServerApiMVC5
             return false;
         }
     }
+    //Add end
 }
 ```
 ### Se crea el ApplicationDbContext 

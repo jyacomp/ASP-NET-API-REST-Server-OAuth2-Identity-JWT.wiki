@@ -14,7 +14,7 @@
   > Microsoft.AspNet.Identity.OWIN
 
 ### En web.config se configurar el token.
-```xml
+```json
        <configuration>
 	  <appSettings>
 	    <add key="Issuer" value="http://localhost:51761"/>

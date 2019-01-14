@@ -15,11 +15,12 @@
   <appSettings>
     <add key="Issuer" value="http://localhost:50000"/>
     <add key="Audience" value="ServerOAuth"/>
-    <add key="SecretKey" value="oZ7IHEzX8B"/>
+    <add key="SecretKey" value="GVQXh0YNPZGYEL6I3anJF6idmahHU4up"/>
   </appSettings>
 </configuration>
 ```	
-### En WebApiConfig.cs se configurar el middleware de autenticación mediante token en Register
+### WebApiConfig.cs
+## Se configurar el middleware de autenticación mediante token en Register
 
 ```csharp
 using Microsoft.IdentityModel.Tokens;
@@ -129,7 +130,8 @@ namespace WebAppServerApiMVC5
     //Add end
 }
 ```
-### Se crea el ApplicationDbContext 
+###ApplicationDbContext.cs
+##Se crea el contexto
 ```csharp
 using System.Data.Entity;
 using Microsoft.AspNet.Identity.EntityFramework;
@@ -150,7 +152,8 @@ namespace WebAppServerApiMVC5.Models
     }
 }
 ```
-### Se crear un api para autenticación y generación del token
+### AuthController.cs
+## Se crear un api para autenticación y generación del token
 ```csharp
 using Microsoft.IdentityModel.Tokens;
 using System;
@@ -159,19 +162,19 @@ using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
 using System.Text;
 using System.Web.Http;
-using WebAppServerApiMVC5.Models;
- 
-namespace WebAppServerApiMVC5.Controllers
+
+namespace WebApp.Controllers
 {
     public class AuthController : ApiController
     {
-        // POST: api/Auth
-        [HttpPost]
-        public IHttpActionResult PostAsync([FromBody] InfoUser model)
+        // GET: api/Auth
+        [HttpGet]
+        public IHttpActionResult Get()
         {
+            // Definimos los privilegios
             var claims = new[]
             {
-                new Claim(JwtRegisteredClaimNames.UniqueName,model.User),
+                new Claim(JwtRegisteredClaimNames.UniqueName, "name"),
                 new Claim("Valor", "123546"),
                 new Claim(JwtRegisteredClaimNames.Jti, Guid.NewGuid().ToString())
             };
@@ -188,12 +191,14 @@ namespace WebAppServerApiMVC5.Controllers
                 signingCredentials: creds
             );
             // Retornamos el token
+            // eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1bmlxdWVfbmFtZSI6Im5hbWUiLCJWYWxvciI6IjEyMzU0NiIsImp0aSI6IjY0N2Q5MGM0LTY3YzgtNGEyOS04MWZlLTZmOTI3MmRmNmRhMiIsIm5iZiI6MTU0NzQ5MTk3NCwiZXhwIjoxNTQ3NTI3OTc0LCJpc3MiOiJodHRwOi8vbG9jYWxob3N0OjU3NDUzIiwiYXVkIjoiU2VydmVyT0F1dGgifQ.zVyoOxU2unlMvQ8JINnplBYIzqzvxymdkfoiWILZbVE
             return Ok(new { response = new JwtSecurityTokenHandler().WriteToken(token) });
         }
     }
 }
 ```
-### Se crear un api para aplicar la autenticación
+###ValuesController.cs
+##Se crear un api para aplicar la autenticación
 ```csharp
 using System.Collections.Generic;
 using System.Web.Http;

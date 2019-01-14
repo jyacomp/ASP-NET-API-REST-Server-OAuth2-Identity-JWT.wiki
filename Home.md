@@ -1,11 +1,10 @@
 ### Crear un app Bacía > Web API
 
-### Se instala el paquete NuGet
+### Se instala el paquete NuGet y se actualiza los paquetes
 ```console
   > System.IdentityModel.Tokens.Jwt
   > Microsoft.AspNetCore.Identity
   > EntityFramework
-
   > Microsoft.AspNet.Identity.EntityFramework
   > Microsoft.AspNet.Identity.Core
   > Microsoft.AspNet.Identity.OWIN

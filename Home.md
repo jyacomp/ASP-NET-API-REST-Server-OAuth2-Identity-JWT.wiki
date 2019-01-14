@@ -1,6 +1,7 @@
 ### Crear un app Bacía > Web API
 
-### Se instala el paquete NuGet 
+### Se instala el paquete NuGet
+```console
   > System.IdentityModel.Tokens.Jwt
 
   > Microsoft.AspNetCore.Identity
@@ -12,7 +13,7 @@
   > Microsoft.AspNet.Identity.Core
 
   > Microsoft.AspNet.Identity.OWIN
-
+```
 ### En web.config se configurar el token.
 ```xml
        <configuration>

@@ -11,13 +11,13 @@
 ```
 ### En web.config se configurar el token.
 ```xml
-       <configuration>
-	  <appSettings>
-	    <add key="Issuer" value="http://localhost:51761"/>
-	    <add key="Audience" value="ServerOAuth"/>
-	    <add key="SecretKey" value="asdwda1d8a4sd8w4das8d*w8d*asd@#"/>
-	  </appSettings>
-	</configuration>
+<configuration>
+  <appSettings>
+    <add key="Issuer" value="http://localhost:50000"/>
+    <add key="Audience" value="ServerOAuth"/>
+    <add key="SecretKey" value="oZ7IHEzX8B"/>
+  </appSettings>
+</configuration>
 ```	
 ### En WebApiConfig.cs se configurar el middleware de autenticación mediante token en Register
 

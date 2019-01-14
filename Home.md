@@ -25,7 +25,7 @@
 ```	
 ### En WebApiConfig.cs se configurar el middleware de autenticación mediante token en Register
 
-``` [c#]
+``` [csharp]
 using Microsoft.IdentityModel.Tokens;
 using System;
 using System.Collections.Generic;

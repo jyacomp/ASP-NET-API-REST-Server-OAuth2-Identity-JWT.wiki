@@ -3,15 +3,11 @@
 ### Se instala el paquete NuGet
 ```console
   > System.IdentityModel.Tokens.Jwt
-
   > Microsoft.AspNetCore.Identity
-
   > EntityFramework
 
   > Microsoft.AspNet.Identity.EntityFramework
-
   > Microsoft.AspNet.Identity.Core
-
   > Microsoft.AspNet.Identity.OWIN
 ```
 ### En web.config se configurar el token.

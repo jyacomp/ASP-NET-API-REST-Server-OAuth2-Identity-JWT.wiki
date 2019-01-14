@@ -1,6 +1,6 @@
-### Crear un app Bacía > Web API
+## Crear un app Bacía > Web API
 
-### Se instala el paquete NuGet y se actualiza los paquetes
+## Se instala el paquete NuGet y se actualiza los paquetes
 ```console
   > System.IdentityModel.Tokens.Jwt
   > Microsoft.AspNetCore.Identity
@@ -9,7 +9,7 @@
   > Microsoft.AspNet.Identity.Core
   > Microsoft.AspNet.Identity.OWIN
 ```
-### En web.config se configurar el token.
+## En web.config se configurar el token.
 ```xml
 <configuration>
   <appSettings>
@@ -19,8 +19,8 @@
   </appSettings>
 </configuration>
 ```	
-### WebApiConfig.cs
-## Se configurar el middleware de autenticación mediante token en Register
+## WebApiConfig.cs
+### Se configurar el middleware de autenticación mediante token en Register
 
 ```csharp
 using Microsoft.IdentityModel.Tokens;
@@ -130,30 +130,8 @@ namespace WebAppServerApiMVC5
     //Add end
 }
 ```
-###ApplicationDbContext.cs
-##Se crea el contexto
-```csharp
-using System.Data.Entity;
-using Microsoft.AspNet.Identity.EntityFramework;
- 
-namespace WebAppServerApiMVC5.Models
-{
-    public class InfoUser
-    {
-        public string User { get; set; }
-        public string Password { get; set; }
-    }
-    public class ApplicationUser : IdentityUser { }
- 
-    public class ApplicationDbContext : IdentityDbContext<ApplicationUser>
-    {
-        public ApplicationDbContext() { }
-        public DbSet<ApplicationUser> applicationUser { get; set; }
-    }
-}
-```
-### AuthController.cs
-## Se crear un api para autenticación y generación del token
+## AuthController.cs
+### Se crear un api para autenticación y generación del token
 ```csharp
 using Microsoft.IdentityModel.Tokens;
 using System;
@@ -191,14 +169,13 @@ namespace WebApp.Controllers
                 signingCredentials: creds
             );
             // Retornamos el token
-            // eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1bmlxdWVfbmFtZSI6Im5hbWUiLCJWYWxvciI6IjEyMzU0NiIsImp0aSI6IjY0N2Q5MGM0LTY3YzgtNGEyOS04MWZlLTZmOTI3MmRmNmRhMiIsIm5iZiI6MTU0NzQ5MTk3NCwiZXhwIjoxNTQ3NTI3OTc0LCJpc3MiOiJodHRwOi8vbG9jYWxob3N0OjU3NDUzIiwiYXVkIjoiU2VydmVyT0F1dGgifQ.zVyoOxU2unlMvQ8JINnplBYIzqzvxymdkfoiWILZbVE
             return Ok(new { response = new JwtSecurityTokenHandler().WriteToken(token) });
         }
     }
 }
 ```
-###ValuesController.cs
-##Se crear un api para aplicar la autenticación
+## ValuesController.cs
+### Se crear un api para aplicar la autenticación
 ```csharp
 using System.Collections.Generic;
 using System.Web.Http;

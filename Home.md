@@ -1,6 +1,6 @@
 ## Crear un app Vacía > Web API
 
-## Se instala el paquete NuGet y se actualiza los paquetes
+## Se instalan los paquetes NuGet (y se actualiza los demas)
 ```console
   > System.IdentityModel.Tokens.Jwt
   > Microsoft.AspNet.Identity.Core
